@@ -1,10 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
- <resources>
-     <color name="black">#FF000000</color>
-     <color name="white">#FFFFFF</color>
-     <color name="cream_bg">#F5F5F0</color>
-     <color name="dark_grey">#4A4A4A</color>
-     <color name="light_grey">#D3D3D3</color>
-     <color name="soft_text">#606060</color>
-    <color name="tiramisu_brown">#ba9668</color>
- </resources>
+<resources>
+    <!-- Apple System Colors -->
+    <color name="apple_system_gray_6">#F5F5F7</color>
+    <color name="apple_system_gray_5">#E5E5EA</color>
+    <color name="apple_system_gray_4">#D1D1D6</color>
+    <color name="apple_system_gray_3">#C7C7CC</color>
+    <color name="apple_system_gray_2">#AEAEB2</color>
+    <color name="apple_system_gray">#8E8E93</color>
+    <color name="apple_label">#1D1D1F</color>
+    <color name="apple_secondary_label">#86868B</color>
+
+    <!-- Apple iOS Colors -->
+    <color name="apple_blue">#007AFF</color>
+    <color name="apple_red">#FF3B30</color>
+    <color name="apple_green">#34C759</color>
+
+    <!-- Dior Luxury Accent (replaces Apple Blue) -->
+    <color name="dior_gold">#D4AF37</color>
+    <color name="dior_gold_dark">#C5A028</color>
+    <color name="dior_rose_gold">#B76E79</color>
+
+    <!-- Dior Text Colors (aligned with Apple) -->
+    <color name="dior_text_primary">#1D1D1F</color>
+    <color name="dior_text_secondary">#86868B</color>
+    <color name="dior_text_tertiary">#AEAEB2</color>
+
+    <!-- Dior Backgrounds -->
+    <color name="dior_bg_primary">#F5F5F7</color>
+    <color name="dior_bg_secondary">#FFFFFF</color>
+    <color name="dior_card_white">#FFFFFF</color>
+
+    <!-- Dior Borders -->
+    <color name="dior_border">#E5E5EA</color>
+    <color name="dior_divider">#D1D1D6</color>
+
+    <!-- Keep existing for compatibility -->
+    <color name="white">#FFFFFF</color>
+    <color name="dark_grey">#1D1D1F</color>
+    <color name="soft_text">#86868B</color>
+    <color name="light_grey">#E5E5EA</color>
+    <color name="cream_bg">#F5F5F7</color>
+    <color name="tiramisu_brown">#D4AF37</color>
+</resources>

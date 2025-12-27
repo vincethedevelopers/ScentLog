@@ -1,73 +1,196 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/white"
-    android:orientation="vertical"
-    android:padding="20dp">
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tvDialogTitle"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="Add New Scent"
-        android:textColor="@color/dark_grey"
-        android:textSize="18sp"
-        android:textStyle="bold" />
+        android:orientation="vertical"
+        android:padding="24dp">
 
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="150dp"
-        android:layout_marginBottom="16dp"
-        android:background="@color/cream_bg">
-
-        <ImageView
-            android:id="@+id/ivDialogImagePreview"
+        <!-- Title (ID SAMA: tvDialogTitle) -->
+        <TextView
+            android:id="@+id/tvDialogTitle"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerCrop" />
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:text="Add New Scent"
+            android:textColor="@color/dior_text_primary"
+            android:textSize="24sp"
+            android:fontFamily="serif"
+            android:letterSpacing="0.02"
+            android:gravity="center_horizontal" />
 
+        <!-- Subtitle -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:drawableTop="@android:drawable/ic_menu_camera"
-            android:drawableTint="@color/soft_text"
-            android:text="Tap to add image"
-            android:textColor="@color/soft_text" />
+            android:text="TO YOUR COLLECTION"
+            android:textSize="10sp"
+            android:textColor="@color/dior_text_secondary"
+            android:letterSpacing="0.2"
+            android:textAllCaps="true"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="20dp" />
 
-        <View
-            android:id="@+id/viewImagePicker"
+        <!-- Image Preview Card (Lebih Compact & Colorful) -->
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackground"/>
-    </FrameLayout>
+            android:layout_height="180dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#F8F9FA"
+            android:layout_marginBottom="20dp">
 
-    <EditText
-        android:id="@+id/etBrand"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@color/light_grey"
-        android:hint="Brand (e.g., Dior)"
-        android:inputType="textCapWords" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
 
-    <EditText
-        android:id="@+id/etName"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@color/light_grey"
-        android:hint="Perfume Name (e.g., Sauvage)"
-        android:inputType="textCapWords" />
+                <!-- Subtle Gradient Background -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/perfume_icon_background"
+                    android:alpha="0.3" />
 
-    <Button
-        android:id="@+id/btnSave"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:backgroundTint="@color/dark_grey"
-        android:text="Save"
-        android:textColor="@color/white" />
-</LinearLayout>
+                <!-- Image Preview (ID SAMA: ivDialogImagePreview) -->
+                <ImageView
+                    android:id="@+id/ivDialogImagePreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop" />
+
+                <!-- Center Content -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <!-- Gold Camera Icon (Smaller & More Elegant) -->
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        app:cardCornerRadius="28dp"
+                        app:cardElevation="4dp"
+                        app:cardBackgroundColor="@color/dior_gold"
+                        android:layout_marginBottom="8dp">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center"
+                            android:src="@android:drawable/ic_menu_camera"
+                            app:tint="@color/white" />
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Tap to add image"
+                        android:textColor="@color/dior_text_secondary"
+                        android:textSize="13sp"
+                        android:fontFamily="sans-serif" />
+
+                </LinearLayout>
+
+                <!-- Clickable Overlay (ID SAMA: viewImagePicker) -->
+                <View
+                    android:id="@+id/viewImagePicker"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:background="?attr/selectableItemBackground" />
+
+            </FrameLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- Brand Input (ID SAMA: etBrand) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:boxBackgroundMode="outline"
+            app:boxStrokeColor="@color/dior_gold"
+            app:boxStrokeWidth="2dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:hintTextColor="@color/dior_gold"
+            android:hint="Brand (e.g., Dior)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etBrand"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:textColor="@color/dior_text_primary"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif"
+                android:padding="14dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Perfume Name Input (ID SAMA: etName) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:boxBackgroundMode="outline"
+            app:boxStrokeColor="@color/dior_gold"
+            app:boxStrokeWidth="2dp"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp"
+            app:hintTextColor="@color/dior_gold"
+            android:hint="Perfume Name (e.g., Sauvage)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:textColor="@color/dior_text_primary"
+                android:textSize="16sp"
+                android:fontFamily="sans-serif"
+                android:padding="14dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Save Button (ID SAMA: btnSave) - DENGAN ELEVATION LEBIH TINGGI -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#D4AF37">
+
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="Save to Collection"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textAllCaps="false"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0"
+                android:background="@android:color/transparent"
+                android:backgroundTint="@android:color/transparent"
+                android:stateListAnimator="@null" />
+
+        </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+</ScrollView>
